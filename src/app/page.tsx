@@ -2,7 +2,17 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Lock, User } from "lucide-react";
+import {
+  ArrowRight,
+  Eye,
+  EyeOff,
+  GraduationCap,
+  LockKeyhole,
+  Presentation,
+  ShieldCheck,
+  UserRound,
+  UsersRound,
+} from "lucide-react";
 import { usePortal } from "@/context/PortalContext";
 import { DEMO_USERS } from "@/data/mockData";
 import { UserRole } from "@/types/attendance";
@@ -21,6 +31,7 @@ export default function LoginPage() {
   const [selectedRole, setSelectedRole] = useState<UserRole>("admin");
   const [username, setUsername] = useState(DEMO_USERS[0].username);
   const [password, setPassword] = useState("Demo@2026");
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSelectRole = (role: UserRole) => {
     setSelectedRole(role);
@@ -37,90 +48,140 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-white px-4 py-8">
-      <section className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-md sm:p-8">
-        <div
-          aria-hidden="true"
-          className="mb-8 flex flex-col items-center gap-2"
-        >
-          <div className="h-16 w-16" />
-          <div className="h-8 w-64 max-w-full" />
+    <main className="login-page">
+      <div className="login-backdrop" aria-hidden="true">
+        <div className="login-orb login-orb-one" />
+        <div className="login-orb login-orb-two" />
+        <div className="login-curve login-curve-one" />
+        <div className="login-curve login-curve-two" />
+        <div className="login-dots" />
+      </div>
+
+      <section className="login-shell" aria-label="School attendance login">
+        <div className="academic-visual" aria-hidden="true">
+          <div className="academic-glow" />
+          <div className="school-building">
+            <div className="building-roof" />
+            <div className="building-wing building-wing-left">
+              {[0, 1, 2].map((row) => (
+                <div className="building-row" key={`left-${row}`}>
+                  {[0, 1].map((column) => (
+                    <span key={`left-${row}-${column}`} />
+                  ))}
+                </div>
+              ))}
+            </div>
+            <div className="building-main">
+              {[0, 1].map((row) => (
+                <div className="building-row" key={`main-${row}`}>
+                  {[0, 1, 2].map((column) => (
+                    <span key={`main-${row}-${column}`} />
+                  ))}
+                </div>
+              ))}
+              <div className="building-door" />
+            </div>
+          </div>
+
+          <div className="book-stack">
+            <div className="book book-blue-top" />
+            <div className="book book-white" />
+            <div className="book book-blue-bottom" />
+            <div className="graduation-cap">
+              <div className="cap-board" />
+              <div className="cap-crown" />
+              <div className="cap-tassel" />
+            </div>
+          </div>
+
+          <div className="pencil-cup">
+            <span className="pencil pencil-one" />
+            <span className="pencil pencil-two" />
+            <span className="pencil pencil-three" />
+            <div className="cup" />
+          </div>
         </div>
 
-        <form onSubmit={handleLogin} className="space-y-5">
-          <div>
-            <label
-              htmlFor="role"
-              className="mb-1.5 block text-sm font-medium text-slate-700"
-            >
-              Role
-            </label>
-            <select
-              id="role"
-              value={selectedRole}
-              onChange={(event) =>
-                handleSelectRole(event.target.value as UserRole)
-              }
-              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 outline-none transition focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/15"
-            >
-              <option value="admin">Admin</option>
-              <option value="class_teacher">Class Teacher</option>
-              <option value="subject_teacher">Subject Teacher</option>
-              <option value="student">Student</option>
-            </select>
-          </div>
-
-          <div>
-            <label
-              htmlFor="username"
-              className="mb-1.5 block text-sm font-medium text-slate-700"
-            >
-              Username / ID
-            </label>
-            <div className="relative">
-              <User className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input
-                id="username"
-                name="username"
-                type="text"
-                autoComplete="username"
-                value={username}
-                onChange={(event) => setUsername(event.target.value)}
-                required
-                className="w-full rounded-xl border border-slate-300 bg-white py-3 pr-3.5 pl-10 text-sm text-slate-900 outline-none transition focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/15"
-              />
+        <div className="login-card-wrap">
+          <section className="login-card">
+            <div className="brand-slots" aria-label="School identity">
+              <div className="school-logo-slot" aria-hidden="true" />
+              <div className="school-name-slot" aria-hidden="true" />
             </div>
-          </div>
 
-          <div>
-            <label
-              htmlFor="password"
-              className="mb-1.5 block text-sm font-medium text-slate-700"
-            >
-              Password
-            </label>
-            <div className="relative">
-              <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input
-                id="password"
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                required
-                className="w-full rounded-xl border border-slate-300 bg-white py-3 pr-3.5 pl-10 text-sm text-slate-900 outline-none transition focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/15"
-              />
+            <div className="role-divider">
+              <span />
+              <GraduationCap aria-hidden="true" />
+              <span />
             </div>
-          </div>
 
-          <button
-            type="submit"
-            className="w-full rounded-xl bg-[#0f294a] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#163761] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f294a]"
-          >
-            Login
-          </button>
-        </form>
+            <form onSubmit={handleLogin}>
+              <div className="role-grid" role="radiogroup" aria-label="Role">
+                {([
+                  { role: "admin", label: "Admin", Icon: ShieldCheck },
+                  { role: "class_teacher", label: "Class Teacher", Icon: UsersRound },
+                  { role: "subject_teacher", label: "Subject Teacher", Icon: Presentation },
+                  { role: "student", label: "Student", Icon: GraduationCap },
+                ] as const).map(({ role, label, Icon }) => (
+                  <button
+                    key={role}
+                    type="button"
+                    role="radio"
+                    aria-checked={selectedRole === role}
+                    className={`role-option ${selectedRole === role ? "active" : ""}`}
+                    onClick={() => handleSelectRole(role)}
+                  >
+                    <Icon strokeWidth={2.2} aria-hidden="true" />
+                    <span>{label}</span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="login-fields">
+                <label className="login-field" htmlFor="username">
+                  <UserRound aria-hidden="true" />
+                  <input
+                    id="username"
+                    name="username"
+                    type="text"
+                    autoComplete="username"
+                    placeholder="Username / ID"
+                    value={username}
+                    onChange={(event) => setUsername(event.target.value)}
+                    required
+                  />
+                </label>
+
+                <label className="login-field" htmlFor="password">
+                  <LockKeyhole aria-hidden="true" />
+                  <input
+                    id="password"
+                    name="password"
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="current-password"
+                    placeholder="Password"
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    required
+                  />
+                  <button
+                    type="button"
+                    className="password-toggle"
+                    onClick={() => setShowPassword((visible) => !visible)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                  >
+                    {showPassword ? <EyeOff /> : <Eye />}
+                  </button>
+                </label>
+
+                <button type="submit" className="login-button">
+                  <span>Login</span>
+                  <ArrowRight aria-hidden="true" />
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
       </section>
     </main>
   );

@@ -27,3 +27,681 @@ body {
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+/* Login page */
+.login-page {
+  --login-blue: #073ca9;
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 82%, rgba(45, 145, 255, 0.5), transparent 22rem),
+    linear-gradient(135deg, #061e57 0%, #0a43a3 44%, #59aaf4 78%, #dcecff 100%);
+  isolation: isolate;
+}
+
+.login-backdrop,
+.login-backdrop > * {
+  position: absolute;
+  pointer-events: none;
+}
+
+.login-backdrop {
+  inset: 0;
+  z-index: -1;
+}
+
+.login-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: -20% -12% 16% 20%;
+  background: linear-gradient(145deg, rgba(234, 246, 255, 0.95) 0 34%, transparent 34.2%);
+  transform: rotate(-4deg);
+  border-radius: 0 0 42% 18%;
+}
+
+.login-orb {
+  border-radius: 999px;
+  filter: blur(1px);
+}
+
+.login-orb-one {
+  width: 24rem;
+  height: 24rem;
+  right: -8rem;
+  bottom: -13rem;
+  background: rgba(196, 224, 255, 0.8);
+}
+
+.login-orb-two {
+  width: 13rem;
+  height: 13rem;
+  left: -7rem;
+  top: 14%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 0 80px rgba(91, 181, 255, 0.35);
+}
+
+.login-curve {
+  width: 70%;
+  height: 24%;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 50%;
+  transform: rotate(-8deg);
+}
+
+.login-curve-one {
+  left: -18%;
+  bottom: 2%;
+  box-shadow: 0 -8px 24px rgba(96, 191, 255, 0.35);
+}
+
+.login-curve-two {
+  width: 52%;
+  right: -16%;
+  top: 8%;
+  transform: rotate(-32deg);
+  opacity: 0.7;
+}
+
+.login-dots {
+  width: 5rem;
+  height: 5rem;
+  left: 2.5%;
+  bottom: 5%;
+  opacity: 0.35;
+  background-image: radial-gradient(circle, #fff 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+}
+
+.login-shell {
+  width: min(1180px, calc(100% - 64px));
+  min-height: 100vh;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(390px, 0.86fr);
+  align-items: center;
+  gap: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.academic-visual {
+  height: 620px;
+  position: relative;
+  align-self: center;
+  filter: drop-shadow(0 32px 32px rgba(8, 41, 94, 0.22));
+}
+
+.academic-glow {
+  position: absolute;
+  width: 390px;
+  height: 390px;
+  left: 12%;
+  bottom: 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.68), rgba(112, 190, 255, 0.12) 55%, transparent 70%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.school-building {
+  position: absolute;
+  width: 470px;
+  height: 280px;
+  right: 4%;
+  top: 16%;
+  transform: perspective(900px) rotateY(-3deg);
+}
+
+.building-main {
+  position: absolute;
+  width: 300px;
+  height: 218px;
+  right: 20px;
+  bottom: 0;
+  background: linear-gradient(135deg, #f5fbff 0%, #cbe3f7 100%);
+  border: 7px solid rgba(255, 255, 255, 0.82);
+  box-shadow: inset -18px 0 24px rgba(45, 102, 166, 0.12), 16px 18px 28px rgba(11, 65, 139, 0.2);
+  border-radius: 4px;
+  padding: 38px 28px;
+}
+
+.building-wing {
+  position: absolute;
+  width: 205px;
+  height: 170px;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  background: linear-gradient(135deg, #eef8ff 0%, #bad8f1 100%);
+  border: 7px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 12px 16px 28px rgba(11, 65, 139, 0.18);
+  padding: 26px 22px;
+}
+
+.building-roof {
+  position: absolute;
+  width: 330px;
+  height: 18px;
+  right: 5px;
+  top: 48px;
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.82);
+  transform: skewY(-4deg);
+  box-shadow: 0 8px 12px rgba(40, 100, 160, 0.12);
+}
+
+.building-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.building-row span {
+  width: 34px;
+  height: 48px;
+  border-radius: 3px;
+  background: linear-gradient(145deg, #70b5df, #2367a5);
+  border: 5px solid rgba(238, 248, 255, 0.9);
+  box-shadow: inset 0 0 12px rgba(175, 230, 255, 0.7);
+}
+
+.building-door {
+  position: absolute;
+  width: 44px;
+  height: 64px;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  border-radius: 22px 22px 0 0;
+  background: linear-gradient(90deg, #1559a2, #4a95ca);
+  border: 5px solid rgba(255, 255, 255, 0.76);
+  border-bottom: 0;
+}
+
+.book-stack {
+  position: absolute;
+  width: 330px;
+  height: 190px;
+  left: 4%;
+  bottom: 5%;
+  z-index: 5;
+}
+
+.book {
+  position: absolute;
+  height: 42px;
+  border-radius: 5px 8px 8px 5px;
+  box-shadow: 12px 14px 18px rgba(8, 52, 112, 0.25), inset 0 -5px 8px rgba(0, 38, 91, 0.12);
+}
+
+.book-blue-bottom {
+  width: 285px;
+  left: 20px;
+  bottom: 0;
+  background: linear-gradient(180deg, #1e78ce, #063c97);
+}
+
+.book-white {
+  width: 270px;
+  left: 8px;
+  bottom: 47px;
+  background: linear-gradient(180deg, #fff, #d6e8f7);
+  border-left: 14px solid #82b4e3;
+}
+
+.book-blue-top {
+  width: 250px;
+  left: 38px;
+  bottom: 94px;
+  background: linear-gradient(180deg, #65b1f1, #1767be);
+  border-left: 12px solid #0a4e9b;
+}
+
+.graduation-cap {
+  position: absolute;
+  width: 220px;
+  height: 140px;
+  left: 28px;
+  bottom: 125px;
+  z-index: 7;
+  transform: rotate(-3deg);
+  animation: cap-float 5s ease-in-out infinite;
+}
+
+.cap-board {
+  position: absolute;
+  width: 210px;
+  height: 82px;
+  left: 5px;
+  top: 8px;
+  background: linear-gradient(145deg, #1d2b56, #07102c);
+  clip-path: polygon(50% 0, 100% 40%, 50% 78%, 0 40%);
+  box-shadow: 0 18px 20px rgba(7, 28, 72, 0.28);
+}
+
+.cap-crown {
+  position: absolute;
+  width: 118px;
+  height: 66px;
+  left: 51px;
+  bottom: 10px;
+  background: linear-gradient(145deg, #263a70, #090f27);
+  clip-path: polygon(0 12%, 100% 12%, 86% 100%, 14% 100%);
+  border-radius: 0 0 60px 60px;
+}
+
+.cap-tassel {
+  position: absolute;
+  width: 3px;
+  height: 78px;
+  right: 12px;
+  top: 42px;
+  background: #e9bd48;
+  transform: rotate(-8deg);
+  transform-origin: top;
+}
+
+.cap-tassel::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 24px;
+  left: -7px;
+  bottom: -20px;
+  background: repeating-linear-gradient(90deg, #dba92c 0 3px, #f2cd56 3px 5px);
+  clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+}
+
+.pencil-cup {
+  position: absolute;
+  width: 100px;
+  height: 150px;
+  right: 11%;
+  bottom: 4%;
+  z-index: 7;
+}
+
+.cup {
+  position: absolute;
+  width: 82px;
+  height: 88px;
+  left: 9px;
+  bottom: 0;
+  border-radius: 8px 8px 24px 24px;
+  background: linear-gradient(135deg, #eef7ff, #91b7da);
+  box-shadow: 10px 16px 20px rgba(8, 52, 112, 0.22);
+}
+
+.pencil {
+  position: absolute;
+  width: 11px;
+  height: 100px;
+  bottom: 72px;
+  z-index: -1;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #e9b325 0 70%, #fff 70%);
+  transform-origin: bottom;
+}
+
+.pencil-one { left: 28px; transform: rotate(-12deg); }
+.pencil-two { left: 48px; height: 112px; background: linear-gradient(90deg, #ed6a54 0 70%, #fff 70%); transform: rotate(3deg); }
+.pencil-three { left: 68px; height: 96px; background: linear-gradient(90deg, #2d63a5 0 70%, #fff 70%); transform: rotate(14deg); }
+
+.login-card-wrap {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 470px;
+  min-height: 600px;
+  border-radius: 34px;
+  padding: 42px 34px 34px;
+  background: rgba(247, 251, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 28px 70px rgba(4, 45, 111, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(18px);
+  animation: card-enter 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.brand-slots {
+  height: 112px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 0 8px 18px;
+}
+
+.school-logo-slot {
+  width: 112px;
+  height: 112px;
+  flex: 0 0 112px;
+  border: 1.5px dashed rgba(88, 145, 215, 0.48);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.school-name-slot {
+  height: 72px;
+  flex: 1;
+  border: 1.5px dashed rgba(88, 145, 215, 0.48);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.role-divider {
+  display: grid;
+  grid-template-columns: 1fr 48px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 4px 26px;
+  color: #0b42b7;
+}
+
+.role-divider span {
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(8, 70, 174, 0.55));
+}
+
+.role-divider span:last-child {
+  background: linear-gradient(90deg, rgba(8, 70, 174, 0.55), transparent);
+}
+
+.role-divider svg {
+  width: 31px;
+  height: 31px;
+  justify-self: center;
+  fill: rgba(13, 69, 177, 0.06);
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 30px;
+}
+
+.role-option {
+  min-width: 0;
+  height: 88px;
+  border: 1px solid rgba(126, 169, 220, 0.38);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.82);
+  color: #124194;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 7px 16px rgba(31, 92, 160, 0.07);
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.role-option svg {
+  width: 28px;
+  height: 28px;
+}
+
+.role-option span {
+  max-width: 82px;
+  font-size: 13px;
+  line-height: 1.05;
+  font-weight: 750;
+  text-align: center;
+}
+
+.role-option:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 22px rgba(31, 92, 160, 0.13);
+}
+
+.role-option.active {
+  color: #fff;
+  border-color: #0752cd;
+  background: linear-gradient(145deg, #0a67ea, #05339d);
+  box-shadow: 0 13px 24px rgba(5, 63, 167, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.login-fields {
+  display: grid;
+  gap: 16px;
+}
+
+.login-field {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(114, 159, 210, 0.48);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0 16px;
+  color: #174b9d;
+  box-shadow: 0 8px 18px rgba(31, 92, 160, 0.06);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.login-field:focus-within {
+  border-color: #2578d8;
+  box-shadow: 0 0 0 4px rgba(37, 120, 216, 0.1);
+}
+
+.login-field > svg {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+}
+
+.login-field input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #102c57;
+  font-size: 16px;
+}
+
+.login-field input::placeholder {
+  color: #7184a3;
+  opacity: 1;
+}
+
+.password-toggle {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #6d82a2;
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  background: #edf4fc;
+  color: #174b9d;
+}
+
+.password-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.login-button {
+  height: 62px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #0874ed 0%, #0642b1 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 16px 26px rgba(5, 73, 170, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.login-button svg {
+  width: 23px;
+  height: 23px;
+  transition: transform 180ms ease;
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 20px 32px rgba(5, 73, 170, 0.34);
+}
+
+.login-button:hover svg {
+  transform: translateX(4px);
+}
+
+.login-button:active,
+.role-option:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@keyframes card-enter {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cap-float {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-7px) rotate(-1deg); }
+}
+
+@media (max-width: 980px) {
+  .login-page {
+    overflow-y: auto;
+  }
+
+  .login-shell {
+    width: min(720px, calc(100% - 40px));
+    min-height: 100vh;
+    grid-template-columns: 0.65fr minmax(390px, 1fr);
+  }
+
+  .academic-visual {
+    height: 540px;
+    transform: scale(0.78);
+    transform-origin: right center;
+  }
+
+  .login-card-wrap {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 760px) {
+  .login-page {
+    overflow-y: auto;
+  }
+
+  .login-shell {
+    width: 100%;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+
+  .academic-visual {
+    display: none;
+  }
+
+  .login-card-wrap {
+    width: 100%;
+  }
+
+  .login-card {
+    max-width: 470px;
+    min-height: 0;
+    padding: 30px 22px 24px;
+  }
+
+  .brand-slots {
+    height: 96px;
+  }
+
+  .school-logo-slot {
+    width: 96px;
+    height: 96px;
+    flex-basis: 96px;
+  }
+
+  .school-name-slot {
+    height: 64px;
+  }
+}
+
+@media (max-width: 420px) {
+  .login-shell {
+    padding: 12px;
+  }
+
+  .login-card {
+    border-radius: 24px;
+    padding: 22px 14px 16px;
+  }
+
+  .brand-slots {
+    height: 82px;
+    margin-bottom: 8px;
+    gap: 10px;
+  }
+
+  .school-logo-slot {
+    width: 82px;
+    height: 82px;
+    flex-basis: 82px;
+  }
+
+  .school-name-slot {
+    height: 56px;
+  }
+
+  .role-divider {
+    margin-bottom: 18px;
+  }
+
+  .role-grid {
+    gap: 6px;
+  }
+
+  .role-option {
+    height: 80px;
+  }
+
+  .role-option span {
+    font-size: 11.5px;
+  }
+
+  .login-fields {
+    gap: 12px;
+  }
+
+  .login-field {
+    height: 54px;
+  }
+
+  .login-button {
+    height: 58px;
+  }
+}
